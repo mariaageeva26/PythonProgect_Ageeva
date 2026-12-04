@@ -6,13 +6,23 @@
 s = input("Введите строку: ")
 stack = []
 result = 0
+
 for i in range(len(s)):
-    if s[i] == '(' or s[i] == '[' or s[i] == '{':
+    if s[i] in '([{':
         stack.append(s[i])
-    elif s[i] == ')' or s[i] == ']' or s[i] == '}':
-        if not stack:
+
+    elif s[i] in ')]}':
+        if len(stack) == 0:
             result = i + 1
             break
-        last_open = stack.pop()
-        if (s[i] == ')' and last_open != '(') or \
-        (s[i] == ')' and last_open != '(') or\
+
+        last = stack.pop()
+
+        if last + s[i] not in ["()", "[]", "{}"]:
+            result = i + 1
+            break
+
+if result == 0 and len(stack) > 0:
+    result = -1
+
+print(result)
